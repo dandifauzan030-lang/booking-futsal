@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Futsal Arena — Booking lapangan futsal online. Lihat jadwal, pilih lapangan, dan pesan langsung dari HP.">
+
+    <title>{{ config('app.name', 'Futsal Arena') }} — Booking Lapangan Futsal Online</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet" />
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="font-sans antialiased bg-slate-50 text-gray-800">
+
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    {{-- NAVBAR                                                      --}}
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/" class="text-2xl font-bold text-blue-700">⚽ Futsal Arena</a>
+                <div class="flex items-center gap-3">
+                    @auth
+                        <a href="{{ url('/dashboard') }}"
+                           class="px-4 py-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition">Dashboard</a>
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">Login</a>
+                        <a href="{{ route('register') }}"
+                           class="px-4 py-2 bg-blue-700 text-white text-sm font-semibold rounded-lg hover:bg-blue-800 transition">Daftar</a>
+                    @endauth
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    {{-- HERO SECTION                                                --}}
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    <section class="relative bg-gradient-to-br from-blue-800 via-blue-700 to-blue-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <circle cx="80" cy="20" r="30" fill="white"/>
+                <circle cx="20" cy="80" r="20" fill="white"/>
+            </svg>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Booking Lapangan Futsal
+                    <span class="block text-blue-200">Online &amp; Mudah</span>
+                </h1>
+                <p class="mt-6 text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto">
+                    Pilih lapangan, pilih jadwal, bayar — semuanya dari HP. Tidak perlu telepon, tidak perlu antri.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#lapangan"
+                       class="w-full sm:w-auto px-8 py-4 bg-white text-blue-700 font-bold rounded-lg text-lg shadow-lg hover:bg-blue-50 transition-all duration-200 hover:shadow-xl">
+                        Lihat Lapangan
+                    </a>
+                    <a href="#cara-pesan"
+                       class="w-full sm:w-auto px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg text-lg hover:bg-white/10 transition-all duration-200">
+                        Cara Pesan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    {{-- DAFTAR LAPANGAN                                             --}}
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    <section id="lapangan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Lapangan Kami</h2>
+            <p class="mt-3 text-lg text-gray-500">Pilih lapangan yang sesuai untuk permainan terbaikmu.</p>
+        </div>
+
+        @if($fields->isEmpty())
+            <div class="text-center py-16 text-gray-400">
+                <p class="text-lg">Belum ada lapangan tersedia saat ini.</p>
+            </div>
+        @else
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($fields as $field)
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+                        {{-- Thumbnail --}}
+                        <div class="relative h-52 overflow-hidden">
+                            @if($field->photos->isNotEmpty())
+                                <img src="{{ Storage::url($field->photos->first()->photo_path) }}"
+                                     alt="{{ $field->name }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            @else
+                                <div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                </div>
+                            @endif
+                            {{-- Badge tipe --}}
+                            <span class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $field->type === 'indoor' ? 'bg-blue-600 text-white' : 'bg-green-600 text-white' }}">
+                                {{ ucfirst($field->type) }}
+                            </span>
+                        </div>
+
+                        {{-- Info --}}
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold text-gray-900">{{ $field->name }}</h3>
+                            <p class="mt-1 text-sm text-gray-500 line-clamp-2">{{ $field->description ?? 'Lapangan futsal berkualitas untuk permainan terbaikmu.' }}</p>
+
+                            {{-- Harga --}}
+                            <div class="mt-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-400 uppercase tracking-wider">Weekday</span>
+                                    <p class="text-lg font-bold text-gray-900">
+                                        Rp {{ number_format($field->prices->where('day_type', 'weekday')->first()?->price_per_hour ?? 0, 0, ',', '.') }}
+                                        <span class="text-xs font-normal text-gray-400">/jam</span>
+                                    </p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-xs text-gray-400 uppercase tracking-wider">Weekend</span>
+                                    <p class="text-lg font-bold text-blue-700">
+                                        Rp {{ number_format($field->prices->where('day_type', 'weekend')->first()?->price_per_hour ?? 0, 0, ',', '.') }}
+                                        <span class="text-xs font-normal text-gray-400">/jam</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            {{-- Tombol --}}
+                            <a href="{{ route('fields.show', $field) }}"
+                               class="mt-5 block w-full text-center px-4 py-3 bg-blue-700 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors duration-200">
+                                Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </section>
+
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    {{-- CARA PESAN — 4 LANGKAH                                      --}}
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    <section id="cara-pesan" class="bg-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Cara Pesan</h2>
+                <p class="mt-3 text-lg text-gray-500">4 langkah mudah untuk booking lapangan favoritmu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {{-- Step 1 --}}
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                        1
+                    </div>
+                    <h3 class="mt-4 text-lg font-bold text-gray-900">Pilih Lapangan</h3>
+                    <p class="mt-2 text-sm text-gray-500">Lihat daftar lapangan yang tersedia beserta info harga dan tipe.</p>
+                </div>
+
+                {{-- Step 2 --}}
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                        2
+                    </div>
+                    <h3 class="mt-4 text-lg font-bold text-gray-900">Pilih Jadwal</h3>
+                    <p class="mt-2 text-sm text-gray-500">Pilih tanggal dan slot jam yang tersedia. Slot terpesan tampil abu-abu.</p>
+                </div>
+
+                {{-- Step 3 --}}
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                        3
+                    </div>
+                    <h3 class="mt-4 text-lg font-bold text-gray-900">Konfirmasi</h3>
+                    <p class="mt-2 text-sm text-gray-500">Review ringkasan pesananmu lalu klik "Pesan Sekarang" untuk konfirmasi.</p>
+                </div>
+
+                {{-- Step 4 --}}
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                        4
+                    </div>
+                    <h3 class="mt-4 text-lg font-bold text-gray-900">Bayar</h3>
+                    <p class="mt-2 text-sm text-gray-500">Transfer ke rekening kami lalu upload bukti bayar. Selesai!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    {{-- FOOTER                                                      --}}
+    {{-- ═══════════════════════════════════════════════════════════ --}}
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-3">⚽ Futsal Arena</h3>
+                    <p class="text-sm">Sistem booking lapangan futsal online yang mudah dan cepat. Tidak perlu telepon, tidak perlu antri.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-3">Kontak</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>📍 Jl. Lapangan Futsal No. 1, Kota Anda</li>
+                        <li>📞 +62 812-3456-7890</li>
+                        <li>📧 info@futsalarena.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-3">Jam Operasional</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Senin – Jumat: 08.00 – 24.00</li>
+                        <li>Sabtu – Minggu: 08.00 – 24.00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-10 pt-8 border-t border-gray-800 text-center text-sm">
+                <p>&copy; {{ date('Y') }} Futsal Arena. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

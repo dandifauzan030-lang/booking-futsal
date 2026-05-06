@@ -48,6 +48,10 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/bookings/{booking}', [\App\Http\Controllers\Admin\AdminBookingController::class, 'show'])->name('bookings.show');
         Route::post('/bookings/{booking}/confirm', [\App\Http\Controllers\Admin\AdminBookingController::class, 'confirmPayment'])->name('bookings.confirm-payment');
         Route::post('/bookings/{booking}/reject', [\App\Http\Controllers\Admin\AdminBookingController::class, 'rejectPayment'])->name('bookings.reject-payment');
+
+        // Keuangan & Laporan
+        Route::get('/finance', [\App\Http\Controllers\Admin\FinanceController::class, 'index'])->name('finance.index');
+        Route::get('/finance/export', [\App\Http\Controllers\Admin\ExportController::class, 'export'])->name('finance.export');
     });
 
 require __DIR__.'/auth.php';

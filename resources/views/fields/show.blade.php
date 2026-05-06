@@ -18,7 +18,7 @@
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <a href="/" class="text-2xl font-bold text-blue-700">⚽ Futsal Arena</a>
+                <a href="/" class="text-2xl font-bold text-blue-700">⚽ Windu Pratama Abadi Futsal</a>
                 <div class="flex items-center gap-3">
                     @auth
                         <a href="{{ url('/dashboard') }}" class="px-4 py-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition">Dashboard</a>
@@ -96,6 +96,15 @@
                             <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">{{ $field->name }}</h1>
                             <span class="inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-semibold {{ $field->type === 'indoor' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' }}">
                                 {{ ucfirst($field->type) }}
+                            </span>
+
+                            @php
+                                $openHour = (int) \Carbon\Carbon::parse($field->open_time)->format('H');
+                                $sessionLabel = $openHour < 12 ? 'Sesi Pagi' : ($openHour < 17 ? 'Sesi Siang' : 'Sesi Malam');
+                                $sessionColor = $openHour < 12 ? 'bg-amber-100 text-amber-800' : ($openHour < 17 ? 'bg-orange-100 text-orange-800' : 'bg-indigo-100 text-indigo-800');
+                            @endphp
+                            <span class="inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-semibold {{ $sessionColor }}">
+                                🕐 {{ $sessionLabel }}
                             </span>
                         </div>
                     </div>
@@ -201,7 +210,7 @@
     {{-- FOOTER --}}
     <footer class="bg-gray-900 text-gray-400 py-8 mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
-            <p>&copy; {{ date('Y') }} Futsal Arena. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Windu Pratama Abadi Futsal. All rights reserved.</p>
         </div>
     </footer>
 

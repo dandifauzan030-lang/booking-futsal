@@ -109,12 +109,50 @@
             </div>
 
             {{-- ═══════════════════════════════════════════════ --}}
-            {{-- ACTION PANEL (KONFIRMASI / TOLAK)               --}}
+            {{-- ACTION PANEL: MENUNGGU PEMBAYARAN               --}}
+            {{-- ═══════════════════════════════════════════════ --}}
+            @if($booking->status === \App\Models\Booking::STATUS_PENDING_PAYMENT)
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 flex flex-col sm:flex-row items-center justify-between gap-4" x-data="{ showCancelModal: false }">
+                    <div>
+                        <h4 class="text-lg font-bold text-amber-900">⏳ Menunggu Pembayaran</h4>
+                        <p class="text-sm text-amber-700 mt-1">User belum mengupload bukti pembayaran. Anda bisa membatalkan booking ini jika diperlukan.</p>
+                    </div>
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <button @click="showCancelModal = true" class="px-6 py-2.5 bg-white border border-red-300 text-red-600 font-bold rounded hover:bg-red-50 transition text-center">
+                            Batalkan Booking
+                        </button>
+                    </div>
+
+                    {{-- Modal Batalkan --}}
+                    <div x-show="showCancelModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" x-transition>
+                        <div class="fixed inset-0 bg-black/50" @click="showCancelModal = false"></div>
+                        <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6 z-10">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Batalkan Booking</h3>
+                            <p class="text-sm text-gray-500 mb-4">Booking akan dibatalkan secara permanen dan slot akan dibebaskan.</p>
+                            <form method="POST" action="{{ route('admin.bookings.cancel', $booking) }}">
+                                @csrf
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Alasan Pembatalan</label>
+                                    <textarea name="cancel_reason" rows="3" required placeholder="Misal: User tidak merespons, atau permintaan user..."
+                                              class="block w-full border-gray-300 focus:border-red-500 focus:ring-red-500 rounded-lg shadow-sm text-sm"></textarea>
+                                </div>
+                                <div class="flex gap-3">
+                                    <button type="button" @click="showCancelModal = false" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50">Batal</button>
+                                    <button type="submit" class="flex-1 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">Ya, Batalkan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- ═══════════════════════════════════════════════ --}}
+            {{-- ACTION PANEL: MENUNGGU KONFIRMASI               --}}
             {{-- ═══════════════════════════════════════════════ --}}
             @if($booking->status === \App\Models\Booking::STATUS_PENDING_CONFIRMATION)
                 <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-lg font-bold text-blue-900">Menunggu Konfirmasi</h4>
+                        <h4 class="text-lg font-bold text-blue-900">📋 Menunggu Konfirmasi</h4>
                         <p class="text-sm text-blue-700 mt-1">User telah mengupload bukti pembayaran. Silakan cek mutasi rekening Anda.</p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto" x-data="{ showRejectModal: false }">
@@ -166,9 +204,47 @@
             @endif
 
             {{-- ═══════════════════════════════════════════════ --}}
+            {{-- ACTION PANEL: SUDAH DIKONFIRMASI                --}}
+            {{-- ═══════════════════════════════════════════════ --}}
+            @if($booking->status === \App\Models\Booking::STATUS_CONFIRMED)
+                <div class="bg-green-50 border border-green-200 rounded-lg p-6 flex flex-col sm:flex-row items-center justify-between gap-4" x-data="{ showCancelModal: false }">
+                    <div>
+                        <h4 class="text-lg font-bold text-green-900">✅ Booking Dikonfirmasi</h4>
+                        <p class="text-sm text-green-700 mt-1">Pembayaran sudah diverifikasi. Jika ada masalah, Anda masih bisa membatalkan booking ini.</p>
+                    </div>
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <button @click="showCancelModal = true" class="px-6 py-2.5 bg-white border border-red-300 text-red-600 font-bold rounded hover:bg-red-50 transition text-center">
+                            Batalkan Booking
+                        </button>
+                    </div>
+
+                    {{-- Modal Batalkan --}}
+                    <div x-show="showCancelModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" x-transition>
+                        <div class="fixed inset-0 bg-black/50" @click="showCancelModal = false"></div>
+                        <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6 z-10">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Batalkan Booking</h3>
+                            <p class="text-sm text-gray-500 mb-4">Booking akan dibatalkan. Pastikan Anda sudah berkomunikasi dengan user terkait refund.</p>
+                            <form method="POST" action="{{ route('admin.bookings.cancel', $booking) }}">
+                                @csrf
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Alasan Pembatalan</label>
+                                    <textarea name="cancel_reason" rows="3" required placeholder="Misal: Lapangan rusak, jadwal bentrok, permintaan refund..."
+                                              class="block w-full border-gray-300 focus:border-red-500 focus:ring-red-500 rounded-lg shadow-sm text-sm"></textarea>
+                                </div>
+                                <div class="flex gap-3">
+                                    <button type="button" @click="showCancelModal = false" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50">Batal</button>
+                                    <button type="submit" class="flex-1 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">Ya, Batalkan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- ═══════════════════════════════════════════════ --}}
             {{-- HISTORY LOGS (OPSIONAL)                         --}}
             {{-- ═══════════════════════════════════════════════ --}}
-            @if($booking->payments->count() > 1 || $booking->isRejected())
+            @if($booking->payments->count() > 1 || $booking->payments->contains('status', 'rejected'))
                 <div class="bg-white rounded-lg shadow-sm overflow-hidden">
                     <div class="px-6 py-4 border-b border-gray-100">
                         <h3 class="text-lg font-bold text-gray-900">Riwayat Pembayaran</h3>

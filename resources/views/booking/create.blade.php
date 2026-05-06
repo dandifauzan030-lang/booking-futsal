@@ -147,7 +147,7 @@
                         </button>
 
                         <p class="mt-3 text-xs text-center text-gray-400">
-                            Pembayaran harus dilakukan dalam 2 jam setelah booking.
+                            Pembayaran harus dilakukan dalam 30 menit setelah booking.
                         </p>
                     </div>
                 </div>

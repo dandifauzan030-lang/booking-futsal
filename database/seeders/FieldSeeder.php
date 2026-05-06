@@ -12,34 +12,34 @@ class FieldSeeder extends Seeder
      */
     public function run(): void
     {
-        // Lapangan A — Indoor
-        $fieldA = Field::create([
-            'name' => 'Lapangan A',
+        // Lapangan Pagi — Sesi 08:00 - 18:00
+        $pagi = Field::create([
+            'name' => 'Lapangan Pagi',
             'type' => 'indoor',
-            'description' => 'Lapangan indoor dengan rumput sintetis berkualitas tinggi, pencahayaan LED, dan ventilasi yang baik.',
+            'description' => 'Sesi pagi hingga sore. Lapangan indoor dengan rumput sintetis berkualitas tinggi, pencahayaan alami dan LED.',
             'open_time' => '08:00',
-            'close_time' => '24:00',
+            'close_time' => '18:00',
             'status' => 'active',
         ]);
 
-        $fieldA->prices()->createMany([
+        $pagi->prices()->createMany([
             ['day_type' => 'weekday', 'price_per_hour' => 80000],
             ['day_type' => 'weekend', 'price_per_hour' => 100000],
         ]);
 
-        // Lapangan B — Outdoor
-        $fieldB = Field::create([
-            'name' => 'Lapangan B',
-            'type' => 'outdoor',
-            'description' => 'Lapangan outdoor dengan rumput sintetis, cocok untuk bermain di sore dan malam hari dengan lampu sorot.',
-            'open_time' => '08:00',
-            'close_time' => '24:00',
+        // Lapangan Malam — Sesi 18:00 - 23:00
+        $malam = Field::create([
+            'name' => 'Lapangan Malam',
+            'type' => 'indoor',
+            'description' => 'Sesi malam hari. Lapangan indoor dengan pencahayaan lampu sorot terang, suasana bermain malam yang nyaman.',
+            'open_time' => '18:00',
+            'close_time' => '23:00',
             'status' => 'active',
         ]);
 
-        $fieldB->prices()->createMany([
-            ['day_type' => 'weekday', 'price_per_hour' => 80000],
-            ['day_type' => 'weekend', 'price_per_hour' => 100000],
+        $malam->prices()->createMany([
+            ['day_type' => 'weekday', 'price_per_hour' => 100000],
+            ['day_type' => 'weekend', 'price_per_hour' => 120000],
         ]);
     }
 }

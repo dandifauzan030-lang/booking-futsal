@@ -133,4 +133,32 @@ class AdminBookingController extends Controller
 
         return back()->with('success', 'Pembayaran berhasil ditolak.');
     }
+
+    /**
+     * Batalkan booking oleh admin.
+     */
+    public function cancelBooking(Request $request, Booking $booking): RedirectResponse
+    {
+        $request->validate([
+            'cancel_reason' => ['required', 'string', 'max:500'],
+        ]);
+
+        if ($booking->status === Booking::STATUS_CANCELLED) {
+            return back()->with('error', 'Booking sudah dibatalkan sebelumnya.');
+        }
+
+        if ($booking->status === Booking::STATUS_COMPLETED) {
+            return back()->with('error', 'Booking yang sudah selesai tidak bisa dibatalkan.');
+        }
+
+        $booking->update([
+            'status'        => Booking::STATUS_CANCELLED,
+            'cancelled_at'  => now(),
+            'cancel_reason' => 'Dibatalkan oleh admin: ' . $request->cancel_reason,
+        ]);
+
+        SendWhatsAppNotification::dispatch($booking, 'booking_cancelled');
+
+        return back()->with('success', 'Booking berhasil dibatalkan.');
+    }
 }

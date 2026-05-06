@@ -40,29 +40,28 @@
     {{-- ═══════════════════════════════════════════════════════════ --}}
     {{-- HERO SECTION                                                --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <section class="relative bg-gradient-to-br from-blue-800 via-blue-700 to-blue-900 text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <circle cx="80" cy="20" r="30" fill="white"/>
-                <circle cx="20" cy="80" r="20" fill="white"/>
-            </svg>
+    <section class="relative text-white overflow-hidden min-h-[480px] sm:min-h-[540px] lg:min-h-[600px]">
+        {{-- Background Image --}}
+        <div class="absolute inset-0">
+            <img src="{{ asset('IMAGES/HERO SECTION.jpeg') }}" alt="Windu Pratama Abadi Futsal" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
         </div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-28 sm:py-36 lg:py-44">
             <div class="text-center max-w-3xl mx-auto">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-lg">
                     Booking Lapangan Futsal
-                    <span class="block text-blue-200">Online &amp; Mudah</span>
+                    <span class="block mt-2 text-blue-300">Online &amp; Mudah</span>
                 </h1>
-                <p class="mt-6 text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto">
+                <p class="mt-8 text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto drop-shadow leading-relaxed">
                     Pilih lapangan, pilih jadwal, bayar — semuanya dari HP. Tidak perlu telepon, tidak perlu antri.
                 </p>
-                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5">
                     <a href="#lapangan"
-                       class="w-full sm:w-auto px-8 py-4 bg-white text-blue-700 font-bold rounded-lg text-lg shadow-lg hover:bg-blue-50 transition-all duration-200 hover:shadow-xl">
+                       class="w-full sm:w-auto px-10 py-4 bg-white text-blue-700 font-bold rounded-xl text-lg shadow-lg hover:bg-blue-50 transition-all duration-200 hover:shadow-xl">
                         Lihat Lapangan
                     </a>
                     <a href="#cara-pesan"
-                       class="w-full sm:w-auto px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg text-lg hover:bg-white/10 transition-all duration-200">
+                       class="w-full sm:w-auto px-10 py-4 border-2 border-white/30 text-white font-semibold rounded-xl text-lg hover:bg-white/10 transition-all duration-200">
                         Cara Pesan
                     </a>
                 </div>
@@ -73,10 +72,10 @@
     {{-- ═══════════════════════════════════════════════════════════ --}}
     {{-- DAFTAR LAPANGAN                                             --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <section id="lapangan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Lapangan Kami</h2>
-            <p class="mt-3 text-lg text-gray-500">Pilih lapangan yang sesuai untuk permainan terbaikmu.</p>
+    <section id="lapangan" class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-20 sm:py-28">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">JADWAL LAPANGAN</h2>
+            <p class="mt-4 text-lg text-gray-500">Pilih jadwal yang sesuai untuk permainan terbaikmu.</p>
         </div>
 
         @if($fields->isEmpty())
@@ -84,11 +83,11 @@
                 <p class="text-lg">Belum ada lapangan tersedia saat ini.</p>
             </div>
         @else
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                 @foreach($fields as $field)
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
                         {{-- Thumbnail --}}
-                        <div class="relative h-52 overflow-hidden">
+                        <div class="relative h-56 overflow-hidden">
                             @if($field->photos->isNotEmpty())
                                 <img src="{{ Storage::url($field->photos->first()->photo_path) }}"
                                      alt="{{ $field->name }}"
@@ -104,12 +103,27 @@
                             <span class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $field->type === 'indoor' ? 'bg-blue-600 text-white' : 'bg-green-600 text-white' }}">
                                 {{ ucfirst($field->type) }}
                             </span>
+                            {{-- Badge sesi --}}
+                            @php
+                                $openH = (int) \Carbon\Carbon::parse($field->open_time)->format('H');
+                                $sesiBadge = $openH < 12 ? ['Pagi', 'bg-amber-500'] : ($openH < 17 ? ['Siang', 'bg-orange-500'] : ['Malam', 'bg-indigo-600']);
+                            @endphp
+                            <span class="absolute top-3 right-3 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $sesiBadge[1] }} text-white">
+                                🕐 {{ $sesiBadge[0] }}
+                            </span>
                         </div>
 
                         {{-- Info --}}
-                        <div class="p-5">
+                        <div class="p-6">
                             <h3 class="text-xl font-bold text-gray-900">{{ $field->name }}</h3>
-                            <p class="mt-1 text-sm text-gray-500 line-clamp-2">{{ $field->description ?? 'Lapangan futsal berkualitas untuk permainan terbaikmu.' }}</p>
+
+                            {{-- Session Time Label --}}
+                            <div class="mt-1.5 flex items-center gap-2 text-sm text-gray-500">
+                                <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                {{ \Carbon\Carbon::parse($field->open_time)->format('H:i') }} — {{ \Carbon\Carbon::parse($field->close_time)->format('H:i') }} WIB
+                            </div>
+
+                            <p class="mt-2 text-sm text-gray-500 line-clamp-2">{{ $field->description ?? 'Lapangan futsal berkualitas untuk permainan terbaikmu.' }}</p>
 
                             {{-- Harga --}}
                             <div class="mt-4 flex items-center justify-between">
@@ -131,7 +145,7 @@
 
                             {{-- Tombol --}}
                             <a href="{{ route('fields.show', $field) }}"
-                               class="mt-5 block w-full text-center px-4 py-3 bg-blue-700 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors duration-200">
+                               class="mt-6 block w-full text-center px-4 py-3.5 bg-blue-700 text-white font-semibold rounded-xl hover:bg-blue-800 transition-colors duration-200">
                                 Lihat Detail
                             </a>
                         </div>
@@ -142,50 +156,41 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    {{-- CARA PESAN — 4 LANGKAH                                      --}}
+    {{-- CARA PESAN — 3 LANGKAH                                      --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <section id="cara-pesan" class="bg-white py-16 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
+    <section id="cara-pesan" class="bg-white py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
+            <div class="text-center mb-16">
                 <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Cara Pesan</h2>
-                <p class="mt-3 text-lg text-gray-500">4 langkah mudah untuk booking lapangan favoritmu.</p>
+                <p class="mt-4 text-lg text-gray-500">3 langkah mudah untuk booking lapangan favoritmu.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-12">
                 {{-- Step 1 --}}
                 <div class="text-center group">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-3xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300 shadow-sm">
                         1
                     </div>
-                    <h3 class="mt-4 text-lg font-bold text-gray-900">Pilih Lapangan</h3>
-                    <p class="mt-2 text-sm text-gray-500">Lihat daftar lapangan yang tersedia beserta info harga dan tipe.</p>
+                    <h3 class="mt-6 text-lg font-bold text-gray-900">Pilih Jadwal</h3>
+                    <p class="mt-3 text-sm text-gray-500 leading-relaxed">Pilih lapangan, tanggal, dan slot jam yang tersedia.</p>
                 </div>
 
                 {{-- Step 2 --}}
                 <div class="text-center group">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-3xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300 shadow-sm">
                         2
                     </div>
-                    <h3 class="mt-4 text-lg font-bold text-gray-900">Pilih Jadwal</h3>
-                    <p class="mt-2 text-sm text-gray-500">Pilih tanggal dan slot jam yang tersedia. Slot terpesan tampil abu-abu.</p>
+                    <h3 class="mt-6 text-lg font-bold text-gray-900">Konfirmasi</h3>
+                    <p class="mt-3 text-sm text-gray-500 leading-relaxed">Review ringkasan pesananmu lalu klik "Pesan Sekarang" untuk konfirmasi.</p>
                 </div>
 
                 {{-- Step 3 --}}
                 <div class="text-center group">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-3xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300 shadow-sm">
                         3
                     </div>
-                    <h3 class="mt-4 text-lg font-bold text-gray-900">Konfirmasi</h3>
-                    <p class="mt-2 text-sm text-gray-500">Review ringkasan pesananmu lalu klik "Pesan Sekarang" untuk konfirmasi.</p>
-                </div>
-
-                {{-- Step 4 --}}
-                <div class="text-center group">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold group-hover:bg-blue-700 group-hover:text-white transition-colors duration-300">
-                        4
-                    </div>
-                    <h3 class="mt-4 text-lg font-bold text-gray-900">Bayar</h3>
-                    <p class="mt-2 text-sm text-gray-500">Transfer ke rekening kami lalu upload bukti bayar. Selesai!</p>
+                    <h3 class="mt-6 text-lg font-bold text-gray-900">Bayar</h3>
+                    <p class="mt-3 text-sm text-gray-500 leading-relaxed">Transfer ke rekening kami lalu upload bukti bayar. Selesai!</p>
                 </div>
             </div>
         </div>
@@ -194,19 +199,18 @@
     {{-- ═══════════════════════════════════════════════════════════ --}}
     {{-- FOOTER                                                      --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <footer class="bg-gray-900 text-gray-400 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div>
-                    <h3 class="text-lg font-bold text-white mb-3">⚽ Futsal Arena</h3>
-                    <p class="text-sm">Sistem booking lapangan futsal online yang mudah dan cepat. Tidak perlu telepon, tidak perlu antri.</p>
+                    <h3 class="text-lg font-bold text-white mb-4">⚽ Windu Pratama Abadi Futsal</h3>
+                    <p class="text-sm leading-relaxed">Sistem booking lapangan futsal online yang mudah dan cepat. Tidak perlu telepon, tidak perlu antri.</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-3">Kontak</h4>
                     <ul class="space-y-2 text-sm">
-                        <li>📍 Jl. Lapangan Futsal No. 1, Kota Anda</li>
-                        <li>📞 +62 812-3456-7890</li>
-                        <li>📧 info@futsalarena.com</li>
+                        <li>📍 Blok 01 Sumur Buah, Desa. Sedong Kidul, Kec. Sedong. Kab, Cirebon.</li>
+                        <li>📞 085860798633</li>
                     </ul>
                 </div>
                 <div>
@@ -217,8 +221,8 @@
                     </ul>
                 </div>
             </div>
-            <div class="mt-10 pt-8 border-t border-gray-800 text-center text-sm">
-                <p>&copy; {{ date('Y') }} Futsal Arena. All rights reserved.</p>
+            <div class="mt-12 pt-10 border-t border-gray-800 text-center text-sm">
+                <p>&copy; {{ date('Y') }} Windu Pratama Abadi Futsal. All rights reserved.</p>
             </div>
         </div>
     </footer>

@@ -29,7 +29,7 @@ class ProfileUpdateRequest extends FormRequest
             'phone' => [
                 'required',
                 'string',
-                'regex:/^(08|628|\+628)[0-9]{7,13}$/',
+                'regex:/^08[0-9]{7,13}$/',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
             'avatar' => [

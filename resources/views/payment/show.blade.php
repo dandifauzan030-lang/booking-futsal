@@ -3,7 +3,10 @@
         <div class="flex items-center justify-between">
             <div class="flex items-center">
                 <a href="{{ route('booking.show', $booking) }}" class="text-blue-700 hover:text-blue-900 me-3">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
                 </a>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     Upload Bukti Pembayaran
@@ -31,15 +34,15 @@
             @endif
 
             {{-- ═══════════════════════════════════════════════ --}}
-            {{-- COUNTDOWN TIMER & PAYMENT AMOUNT                --}}
+            {{-- COUNTDOWN TIMER & PAYMENT AMOUNT --}}
             {{-- ═══════════════════════════════════════════════ --}}
             <div class="bg-white rounded-lg shadow-sm p-6 text-center">
                 <p class="text-sm text-gray-500 uppercase tracking-wider">Total yang Harus Dibayar</p>
-                <p class="text-4xl font-bold text-blue-700 mt-2">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</p>
+                <p class="text-4xl font-bold text-blue-700 mt-2">Rp
+                    {{ number_format($booking->total_price, 0, ',', '.') }}</p>
 
                 <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg max-w-md mx-auto"
-                     x-data="countdown('{{ $booking->payment_deadline->toIso8601String() }}')"
-                     x-init="startTimer()">
+                    x-data="countdown('{{ $booking->payment_deadline->toIso8601String() }}')" x-init="startTimer()">
                     <p class="text-sm text-amber-700 font-semibold mb-2">⏰ Sisa Waktu Pembayaran</p>
                     <div class="flex items-center justify-center gap-3">
                         <div class="text-center">
@@ -64,7 +67,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════════ --}}
-            {{-- BANK ACCOUNT INFO                               --}}
+            {{-- BANK ACCOUNT INFO --}}
             {{-- ═══════════════════════════════════════════════ --}}
             <div class="bg-white rounded-lg shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-gray-100">
@@ -72,52 +75,57 @@
                 </div>
                 <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg">
-                        <div class="w-16 h-12 bg-blue-100 flex items-center justify-center rounded text-blue-700 font-bold">
-                            BCA
+                        <div
+                            class="w-16 h-12 bg-blue-100 flex items-center justify-center rounded text-blue-700 font-bold">
+                            DANA
                         </div>
                         <div>
-                            <p class="text-lg font-bold text-gray-900 tracking-wider">1234 5678 90</p>
-                            <p class="text-sm text-gray-500">a.n Futsal Arena</p>
+                            <p class="text-lg font-bold text-gray-900 tracking-wider">085860798633</p>
+                            <p class="text-sm text-gray-500">Yogi Prakasiwi</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg">
-                        <div class="w-16 h-12 bg-orange-100 flex items-center justify-center rounded text-orange-700 font-bold">
-                            BNI
+                        <div
+                            class="w-16 h-12 bg-orange-100 flex items-center justify-center rounded text-orange-700 font-bold">
+                            SEABANK
                         </div>
                         <div>
-                            <p class="text-lg font-bold text-gray-900 tracking-wider">0987 6543 21</p>
-                            <p class="text-sm text-gray-500">a.n Futsal Arena</p>
+                            <p class="text-lg font-bold text-gray-900 tracking-wider">29873542208</p>
+                            <p class="text-sm text-gray-500">Yogi Prakasiwi</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             {{-- ═══════════════════════════════════════════════ --}}
-            {{-- UPLOAD FORM                                     --}}
+            {{-- UPLOAD FORM --}}
             {{-- ═══════════════════════════════════════════════ --}}
-            <div class="bg-white rounded-lg shadow-sm overflow-hidden"
-                 x-data="fileUpload()">
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden" x-data="fileUpload()">
                 <div class="px-6 py-4 border-b border-gray-100">
                     <h3 class="text-lg font-bold text-gray-900">Upload Bukti Transfer</h3>
                 </div>
                 <div class="p-6">
-                    <form action="{{ route('payment.store', $booking) }}" method="POST" enctype="multipart/form-data" id="payment-form">
+                    <form action="{{ route('payment.store', $booking) }}" method="POST" enctype="multipart/form-data"
+                        id="payment-form">
                         @csrf
 
                         <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md relative"
-                             :class="{'bg-blue-50 border-blue-400': isDragging}"
-                             @dragover.prevent="isDragging = true"
-                             @dragleave.prevent="isDragging = false"
-                             @drop.prevent="handleDrop($event)">
+                            :class="{'bg-blue-50 border-blue-400': isDragging}" @dragover.prevent="isDragging = true"
+                            @dragleave.prevent="isDragging = false" @drop.prevent="handleDrop($event)">
 
                             <div class="space-y-1 text-center" x-show="!previewUrl">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none"
+                                    viewBox="0 0 48 48">
+                                    <path
+                                        d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                                 <div class="flex justify-center text-sm text-gray-600">
-                                    <label for="proof_image" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                    <label for="proof_image"
+                                        class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
                                         <span>Upload file</span>
-                                        <input id="proof_image" name="proof_image" type="file" class="sr-only" accept=".jpg,.jpeg,.png,.pdf" @change="handleFileChange" required>
+                                        <input id="proof_image" name="proof_image" type="file" class="sr-only"
+                                            accept=".jpg,.jpeg,.png,.pdf" @change="handleFileChange" required>
                                     </label>
                                     <p class="pl-1">atau drag and drop</p>
                                 </div>
@@ -132,26 +140,31 @@
                                     <img :src="previewUrl" class="mx-auto max-h-64 rounded shadow-sm mb-4">
                                 </template>
                                 <template x-if="!isImage">
-                                    <div class="p-4 bg-gray-100 rounded text-gray-700 mb-4 flex items-center justify-center gap-2">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                    <div
+                                        class="p-4 bg-gray-100 rounded text-gray-700 mb-4 flex items-center justify-center gap-2">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
                                         <span x-text="fileName" class="font-medium"></span>
                                     </div>
                                 </template>
 
-                                <button type="button" @click="clearPreview" class="text-sm text-red-600 hover:text-red-800 font-medium">
+                                <button type="button" @click="clearPreview"
+                                    class="text-sm text-red-600 hover:text-red-800 font-medium">
                                     Hapus & Pilih Ulang
                                 </button>
                             </div>
                         </div>
 
                         <div class="mt-6 flex gap-4">
-                            <a href="{{ route('booking.show', $booking) }}" class="flex-1 text-center px-4 py-3 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            <a href="{{ route('booking.show', $booking) }}"
+                                class="flex-1 text-center px-4 py-3 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
                                 Batal
                             </a>
-                            <button type="submit"
-                                    :disabled="!fileSelected || submitting"
-                                    class="flex-1 flex justify-center py-3 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                                    @click="submitting = true; $el.form.submit()">
+                            <button type="submit" :disabled="!fileSelected || submitting"
+                                class="flex-1 flex justify-center py-3 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                                @click="submitting = true; $el.form.submit()">
                                 <span x-show="!submitting">Kirim Bukti Pembayaran</span>
                                 <span x-show="submitting">Mengupload...</span>
                             </button>
@@ -164,108 +177,108 @@
     </div>
 
     @push('scripts')
-    <script>
-    function countdown(deadline) {
-        return {
-            hours: '00',
-            minutes: '00',
-            seconds: '00',
-            expired: false,
-            interval: null,
+        <script>
+            function countdown(deadline) {
+                return {
+                    hours: '00',
+                    minutes: '00',
+                    seconds: '00',
+                    expired: false,
+                    interval: null,
 
-            startTimer() {
-                this.tick();
-                this.interval = setInterval(() => this.tick(), 1000);
-            },
+                    startTimer() {
+                        this.tick();
+                        this.interval = setInterval(() => this.tick(), 1000);
+                    },
 
-            tick() {
-                const now = new Date().getTime();
-                const end = new Date(deadline).getTime();
-                const diff = end - now;
+                    tick() {
+                        const now = new Date().getTime();
+                        const end = new Date(deadline).getTime();
+                        const diff = end - now;
 
-                if (diff <= 0) {
-                    this.hours = '00';
-                    this.minutes = '00';
-                    this.seconds = '00';
-                    this.expired = true;
-                    clearInterval(this.interval);
-                    setTimeout(() => window.location.href = "{{ route('booking.show', $booking) }}", 2000);
-                    return;
-                }
+                        if (diff <= 0) {
+                            this.hours = '00';
+                            this.minutes = '00';
+                            this.seconds = '00';
+                            this.expired = true;
+                            clearInterval(this.interval);
+                            setTimeout(() => window.location.href = "{{ route('booking.show', $booking) }}", 2000);
+                            return;
+                        }
 
-                const h = Math.floor(diff / (1000 * 60 * 60));
-                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                        const h = Math.floor(diff / (1000 * 60 * 60));
+                        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-                this.hours = String(h).padStart(2, '0');
-                this.minutes = String(m).padStart(2, '0');
-                this.seconds = String(s).padStart(2, '0');
+                        this.hours = String(h).padStart(2, '0');
+                        this.minutes = String(m).padStart(2, '0');
+                        this.seconds = String(s).padStart(2, '0');
+                    }
+                };
             }
-        };
-    }
 
-    function fileUpload() {
-        return {
-            isDragging: false,
-            fileSelected: false,
-            previewUrl: null,
-            isImage: false,
-            fileName: '',
-            submitting: false,
+            function fileUpload() {
+                return {
+                    isDragging: false,
+                    fileSelected: false,
+                    previewUrl: null,
+                    isImage: false,
+                    fileName: '',
+                    submitting: false,
 
-            handleFileChange(event) {
-                const file = event.target.files[0];
-                this.processFile(file);
-            },
+                    handleFileChange(event) {
+                        const file = event.target.files[0];
+                        this.processFile(file);
+                    },
 
-            handleDrop(event) {
-                this.isDragging = false;
-                const file = event.dataTransfer.files[0];
-                const input = document.getElementById('proof_image');
-                input.files = event.dataTransfer.files;
-                this.processFile(file);
-            },
+                    handleDrop(event) {
+                        this.isDragging = false;
+                        const file = event.dataTransfer.files[0];
+                        const input = document.getElementById('proof_image');
+                        input.files = event.dataTransfer.files;
+                        this.processFile(file);
+                    },
 
-            processFile(file) {
-                if (!file) return;
+                    processFile(file) {
+                        if (!file) return;
 
-                const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
-                if (!validTypes.includes(file.type)) {
-                    alert('Hanya format JPG, PNG, dan PDF yang didukung.');
-                    this.clearPreview();
-                    return;
-                }
+                        const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+                        if (!validTypes.includes(file.type)) {
+                            alert('Hanya format JPG, PNG, dan PDF yang didukung.');
+                            this.clearPreview();
+                            return;
+                        }
 
-                if (file.size > 5 * 1024 * 1024) {
-                    alert('Ukuran file maksimal 5MB.');
-                    this.clearPreview();
-                    return;
-                }
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('Ukuran file maksimal 5MB.');
+                            this.clearPreview();
+                            return;
+                        }
 
-                this.fileSelected = true;
-                this.fileName = file.name;
-                this.isImage = file.type.startsWith('image/');
+                        this.fileSelected = true;
+                        this.fileName = file.name;
+                        this.isImage = file.type.startsWith('image/');
 
-                if (this.isImage) {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        this.previewUrl = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    this.previewUrl = 'pdf-icon'; // Placeholder value to show preview div
-                }
-            },
+                        if (this.isImage) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                this.previewUrl = e.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            this.previewUrl = 'pdf-icon'; // Placeholder value to show preview div
+                        }
+                    },
 
-            clearPreview() {
-                this.previewUrl = null;
-                this.fileSelected = false;
-                this.fileName = '';
-                this.isImage = false;
-                document.getElementById('proof_image').value = '';
+                    clearPreview() {
+                        this.previewUrl = null;
+                        this.fileSelected = false;
+                        this.fileName = '';
+                        this.isImage = false;
+                        document.getElementById('proof_image').value = '';
+                    }
+                };
             }
-        };
-    }
-    </script>
+        </script>
     @endpush
 </x-app-layout>

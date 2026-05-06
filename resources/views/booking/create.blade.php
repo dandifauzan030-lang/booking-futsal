@@ -214,14 +214,14 @@
                     </div>
 
                     {{-- Submit Form --}}
-                    <form method="POST" action="{{ route('booking.store') }}" class="mt-5">
+                    <form method="POST" action="{{ route('booking.store') }}" class="mt-5" @submit="submitting = true">
                         @csrf
-                        <input type="hidden" name="field_id" :value="{{ $field->id }}">
-                        <input type="hidden" name="date" :value="currentDate">
+                        <input type="hidden" name="field_id" value="{{ $field->id }}">
+                        <input type="hidden" name="date" x-bind:value="currentDate">
                         <template x-for="slot in selectedSlots" :key="slot">
                             <input type="hidden" name="slots[]" :value="slot">
                         </template>
-                        <input type="hidden" name="notes" :value="notes">
+                        <input type="hidden" name="notes" x-bind:value="notes">
 
                         <div class="flex gap-3">
                             <button type="button" @click="showModal = false"
@@ -230,8 +230,7 @@
                             </button>
                             <button type="submit"
                                     class="flex-1 px-4 py-3 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-800 transition shadow-lg"
-                                    :disabled="submitting"
-                                    @click="submitting = true">
+                                    :disabled="submitting">
                                 <span x-show="!submitting">Konfirmasi & Pesan</span>
                                 <span x-show="submitting" class="flex items-center justify-center">
                                     <svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>

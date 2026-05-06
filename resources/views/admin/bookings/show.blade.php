@@ -1,9 +1,12 @@
-<x-app-layout>
+<x-admin-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Detail Booking
-            </h2>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('admin.bookings.index') }}" class="text-gray-400 hover:text-blue-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                </a>
+                <h2 class="text-xl font-bold text-gray-800">Detail Booking</h2>
+            </div>
             <x-badge :status="$booking->status" />
         </div>
     </x-slot>
@@ -198,4 +201,4 @@
 
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

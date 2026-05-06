@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-admin-layout>
     <x-slot name="header">
         <div class="flex items-center">
             <a href="{{ route('admin.fields.index') }}" class="text-blue-700 hover:text-blue-900 me-3">
@@ -40,4 +40,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

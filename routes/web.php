@@ -36,9 +36,7 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
 
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('dashboard');
 
         // Manajemen Lapangan
         Route::resource('fields', FieldController::class)->except(['show']);
@@ -46,6 +44,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::delete('fields/{field}/photos/{photo}', [FieldController::class, 'deletePhoto'])->name('fields.delete-photo');
 
         // Manajemen Booking & Pembayaran
+        Route::get('/bookings', [\App\Http\Controllers\Admin\AdminBookingController::class, 'index'])->name('bookings.index');
         Route::get('/bookings/{booking}', [\App\Http\Controllers\Admin\AdminBookingController::class, 'show'])->name('bookings.show');
         Route::post('/bookings/{booking}/confirm', [\App\Http\Controllers\Admin\AdminBookingController::class, 'confirmPayment'])->name('bookings.confirm-payment');
         Route::post('/bookings/{booking}/reject', [\App\Http\Controllers\Admin\AdminBookingController::class, 'rejectPayment'])->name('bookings.reject-payment');

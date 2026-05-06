@@ -21,7 +21,7 @@
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <a href="/" class="text-2xl font-bold text-blue-700">⚽ Futsal Arena</a>
+                <a href="/" class="text-2xl font-bold text-blue-700">⚽ Windu Pratama Abadi Futsal</a>
                 <div class="flex items-center gap-3">
                     @auth
                         <a href="{{ url('/dashboard') }}"

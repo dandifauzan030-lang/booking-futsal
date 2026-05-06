@@ -79,7 +79,12 @@
                     <div class="p-6 flex-1 flex flex-col justify-center items-center">
                         @if($booking->latestPayment)
                             {{-- Ada bukti bayar --}}
-                            @if(str_ends_with($booking->latestPayment->proof_image, '.pdf'))
+                            @if($booking->latestPayment->proof_image === 'CASH')
+                                <div class="flex flex-col items-center justify-center p-6 bg-amber-50 border border-amber-200 rounded-lg text-amber-700 w-full">
+                                    <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                    <span class="font-bold">Pembayaran di Tempat (Cash)</span>
+                                </div>
+                            @elseif(str_ends_with($booking->latestPayment->proof_image, '.pdf'))
                                 <a href="{{ Storage::url($booking->latestPayment->proof_image) }}" target="_blank"
                                    class="flex flex-col items-center justify-center p-6 bg-red-50 border border-red-200 rounded-lg text-red-600 hover:bg-red-100 transition w-full">
                                     <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
@@ -267,7 +272,11 @@
                                     @endif
                                 </div>
                                 <div class="shrink-0">
-                                    <a href="{{ Storage::url($payment->proof_image) }}" target="_blank" class="text-sm text-blue-600 hover:text-blue-800 hover:underline">Lihat Bukti</a>
+                                    @if($payment->proof_image === 'CASH')
+                                        <span class="text-sm font-semibold text-gray-700 bg-gray-100 px-2 py-1 rounded">CASH</span>
+                                    @else
+                                        <a href="{{ Storage::url($payment->proof_image) }}" target="_blank" class="text-sm text-blue-600 hover:text-blue-800 hover:underline">Lihat Bukti</a>
+                                    @endif
                                 </div>
                             </div>
                         @endforeach

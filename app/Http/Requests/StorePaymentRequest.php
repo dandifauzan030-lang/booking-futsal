@@ -14,14 +14,15 @@ class StorePaymentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'proof_image' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+            'payment_method' => ['nullable', 'string', 'in:transfer,cash'],
+            'proof_image' => ['required_unless:payment_method,cash', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'proof_image.required' => 'Bukti pembayaran wajib diupload.',
+            'proof_image.required_unless' => 'Bukti pembayaran wajib diupload jika memilih transfer.',
             'proof_image.mimes'    => 'File harus berformat JPG, PNG, atau PDF.',
             'proof_image.max'      => 'Ukuran file maksimal 5MB.',
         ];

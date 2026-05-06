@@ -128,7 +128,27 @@
                     </div>
                 </div>
 
-                {{-- Ketersediaan Jadwal (Placeholder Sprint 3) --}}
+                {{-- Ketersediaan Jadwal --}}
+                @auth
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-gray-900">Ketersediaan Hari Ini ({{ now()->translatedFormat('d M Y') }})</h2>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                        @foreach($slots as $slot)
+                            <div class="px-2 py-2 rounded border text-center text-xs font-medium {{ $slot['is_booked'] ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed' : 'bg-green-50 text-green-700 border-green-200' }}">
+                                <span class="block">{{ $slot['label'] }}</span>
+                                <span class="block mt-0.5 text-[10px] {{ $slot['is_booked'] ? 'text-gray-400' : 'text-green-600' }}">
+                                    {{ $slot['is_booked'] ? 'Terisi' : 'Kosong' }}
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <a href="{{ route('booking.create', $field) }}" class="text-sm text-blue-600 font-medium hover:underline">Lihat tanggal lain & pesan &rarr;</a>
+                    </div>
+                </div>
+                @else
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h2 class="text-xl font-bold text-gray-900 mb-4">Ketersediaan Jadwal</h2>
                     <div class="border-2 border-dashed border-gray-200 rounded-lg p-10 text-center text-gray-400">
@@ -139,6 +159,7 @@
                         <p class="text-sm text-gray-400 mt-1">Fitur ini akan tersedia setelah login. Silakan pesan untuk melihat slot jam yang tersedia.</p>
                     </div>
                 </div>
+                @endauth
             </div>
 
             {{-- ══════════════════════════════════════════════ --}}
@@ -199,7 +220,7 @@
                         <ul class="mt-1 list-disc list-inside space-y-1 text-xs">
                             <li>Durasi minimum booking: 1 jam</li>
                             <li>Durasi maksimum per transaksi: 4 jam</li>
-                            <li>Batas waktu pembayaran: 2 jam setelah booking</li>
+                            <li>Batas waktu pembayaran: 10 menit setelah booking</li>
                         </ul>
                     </div>
                 </div>

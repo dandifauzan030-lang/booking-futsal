@@ -123,10 +123,10 @@ class AdminBookingController extends Controller
         ]);
 
         // Update booking status (kembali ke pending_payment)
-        // Set payment deadline baru: now + 2 jam agar user punya waktu untuk upload ulang
+        // Set payment deadline baru: now + 10 menit agar user punya waktu untuk upload ulang
         $booking->update([
             'status'           => Booking::STATUS_PENDING_PAYMENT,
-            'payment_deadline' => now()->addHours(2),
+            'payment_deadline' => now()->addMinutes(10),
         ]);
 
         SendWhatsAppNotification::dispatch($booking, 'payment_rejected', $request->rejection_reason);

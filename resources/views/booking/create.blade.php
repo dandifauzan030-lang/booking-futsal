@@ -147,7 +147,7 @@
                         </button>
 
                         <p class="mt-3 text-xs text-center text-gray-400">
-                            Pembayaran harus dilakukan dalam 30 menit setelah booking.
+                            Pembayaran harus dilakukan dalam 10 menit setelah booking.
                         </p>
                     </div>
                 </div>
@@ -210,7 +210,7 @@
                     </div>
 
                     <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-700">
-                        Setelah booking dikonfirmasi, Anda memiliki <strong>2 jam</strong> untuk melakukan pembayaran.
+                        Setelah booking dikonfirmasi, Anda memiliki <strong>10 menit</strong> untuk melakukan pembayaran.
                     </div>
 
                     {{-- Submit Form --}}

@@ -71,7 +71,7 @@ class Booking extends Model
                 $booking->booking_code = static::generateBookingCode();
             }
             if (empty($booking->payment_deadline)) {
-                $booking->payment_deadline = now()->addHours(2);
+                $booking->payment_deadline = Carbon::now()->addMinutes(10);
             }
         });
     }

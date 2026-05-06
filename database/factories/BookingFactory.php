@@ -33,7 +33,7 @@ class BookingFactory extends Factory
             'price_per_hour'   => $pricePerHour,
             'total_price'      => $pricePerHour * ($endHour - $startHour),
             'status'           => Booking::STATUS_PENDING_PAYMENT,
-            'payment_deadline' => Carbon::now()->addHours(2),
+            'payment_deadline' => Carbon::now()->addMinutes(10),
             'notes'            => fake()->optional(0.3)->sentence(),
         ];
     }

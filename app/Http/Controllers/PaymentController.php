@@ -56,15 +56,25 @@ class PaymentController extends Controller
             return back()->with('error', 'Batas waktu pembayaran telah lewat.');
         }
 
-        // Upload file
-        $path = Storage::disk('public')->putFile('payments', $request->file('proof_image'));
+        $paymentMethod = $request->input('payment_method', 'transfer');
 
-        // Simpan payment
-        Payment::create([
-            'booking_id'  => $booking->id,
-            'proof_image' => $path,
-            'status'      => Payment::STATUS_PENDING,
-        ]);
+        if ($paymentMethod === 'cash') {
+            Payment::create([
+                'booking_id'  => $booking->id,
+                'proof_image' => 'CASH',
+                'status'      => Payment::STATUS_PENDING,
+            ]);
+        } else {
+            // Upload file
+            $path = Storage::disk('public')->putFile('payments', $request->file('proof_image'));
+
+            // Simpan payment
+            Payment::create([
+                'booking_id'  => $booking->id,
+                'proof_image' => $path,
+                'status'      => Payment::STATUS_PENDING,
+            ]);
+        }
 
         // Update status booking
         $booking->update([

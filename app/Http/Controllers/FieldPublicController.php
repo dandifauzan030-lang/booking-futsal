@@ -10,10 +10,15 @@ class FieldPublicController extends Controller
     /**
      * Tampilkan detail lapangan beserta galeri foto.
      */
-    public function show(Field $field): View
+    public function show(Field $field, \App\Services\BookingService $bookingService): View
     {
         $field->load('prices', 'photos');
 
-        return view('fields.show', compact('field'));
+        $slots = [];
+        if (auth()->check()) {
+            $slots = $bookingService->getAvailableSlots($field, now()->toDateString())['all'];
+        }
+
+        return view('fields.show', compact('field', 'slots'));
     }
 }
